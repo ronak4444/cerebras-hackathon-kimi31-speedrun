@@ -5,8 +5,8 @@ Why it looks like this:
     single-request decode speed (~450-550 tok/s). The client-side lever is aggregate throughput.
   * The trial tier allows 50k tokens/min (prompt + completion; cached prompt tokens are free) and 1,000 requests/min.
     `TokenGovernor` and `RateGate` keep the client inside both.
-  * `429 queue_exceeded` means the shared queue is full, not that our quota is used up: retry fast, keep concurrency.
-    Any other 429 is our quota: wait for the reset the headers announce.
+  * `429 queue_exceeded` means the shared queue is full, not that the account quota is used up: retry fast, keep concurrency.
+    Any other 429 means the account quota is used up: wait for the reset the headers announce.
   * One keep-alive HTTPS connection per thread (`Connection`) saves a TLS handshake per request and retry.
 """
 from __future__ import annotations

@@ -1,15 +1,27 @@
 # cerebras-hackathon-kimi31-speedrun
 
-How fast can a real multi-step AI agent task finish on **Kimi K3.1** (`moonshotai-kimi-k3.1-pro-trial`) on
-**Cerebras Inference**, using a free trial key?
+How fast can a real multi-step AI agent task finish on **[Kimi K3.1 Pro](https://www.kimi.com/en/blog/kimi-k3-1-pro)**
+(`moonshotai-kimi-k3.1-pro-trial`) on **[Cerebras Inference](https://www.cerebras.ai/inference)**, using a trial key?
 
 The test task is a Christmas gift search. For 5 items (sweater, advent calendar, lights, stocking, ornaments) the
 agent searches the web, reads shop pages, extracts products with prices, and picks the best one within budget.
 It never buys anything. It is a small Python 3.9+ package that uses only the standard library.
 
+## The event
+
+Built for the **🎅 Speed Bounty: "Santa's Speedy Shopper"** (fastest run, in tokens per second, of the holiday
+shopping challenge), one of the sub-events of the
+**[Cerebras, Moonshot AI Kimi K3.1 Pro and OpenClaw Weekend Hackathon](https://luma.com/cerebras-kimi-hackathon)**.
+It ran online for 24 hours, from Saturday Nov 21, 2026, 10:00 AM PT to Sunday Nov 22, 10:00 AM PT, presented by
+[Cerebras](https://www.cerebras.ai) with [Moonshot AI](https://www.moonshot.ai) and [OpenClaw](https://openclaw.ai).
+The other sub-events were Audience Choice on X and Audience Choice on Reddit ([r/cerebras](https://www.reddit.com/r/cerebras)).
+
+Hackathon projects had to use the OpenClaw harness with Kimi K3.1 Pro on Cerebras, and were submitted as a demo
+video of up to 60 seconds on X, tagging @Cerebras and @Kimi_Moonshot with `#KimiOnCerebras`.
+
 ## Top results
 
-All runs: 2026-11-22, Cerebras trial tier (50,000 tokens/min, 1,000 requests/min). Times are UTC.
+All runs: Sunday 2026-11-22, Cerebras trial tier (50,000 tokens/min, 1,000 requests/min). Times are UTC (PT = UTC − 8).
 
 | Finished (UTC) | Test | Result |
 |---|---|---|
@@ -22,25 +34,32 @@ All runs: 2026-11-22, Cerebras trial tier (50,000 tokens/min, 1,000 requests/min
 Raw outputs are in [`results/`](results/). The S10 run's picks are in
 [`results/2026-11-22_s10-five-gifts/picks.md`](results/2026-11-22_s10-five-gifts/picks.md).
 
-## What we learned
+## Findings
+
+![Cerebras splits a large model's layers across several wafers](https://cdn.sanity.io/images/e4qjo92p/production/1796e3cccda1454e97d262833fb0bb0d6015032f-2786x1567.png?rect=0,53,2786,1463&w=1200&h=630&fit=max&auto=format)
+
+*Image: Cerebras, [How Cerebras Deploys Trillion-Parameter AI Models](https://www.cerebras.ai/blog/how-we-deploy-trillion-parameter-frontier-models-on-cerebras).
+A model this size is split into layer groups across wafers, and the pipeline stays full with different requests at
+the same time. That is why many concurrent requests each keep near single-request speed, and why the client in this
+repo is built around concurrency.*
 
 - **The queue is the bottleneck, not the model.** On the trial tier, requests spend 80–92% of wall time waiting in a
-  shared queue. Each request decodes at ~450–550 tok/s regardless.
-- **About 9 of your requests decode at once.** Sending 100 or 500 at once does not raise that. It only burns
+  shared queue. Each request still decodes at ~450–550 tok/s.
+- **About 9 requests per key decode at once.** Sending 100 or 500 at once does not raise that number; it only wastes
   attempts on `429` rejections.
-- **The token limit sets the ceiling:** `max output tok/s = (50,000 / 60) × output / (prompt + output)`. Cutting prompt
-  tokens raises it.
-- **Retry `429 queue_exceeded` fast** (~0.05–1 s with jitter). It is a queue-full signal, not your quota.
+- **The token limit sets the ceiling:** `max output tok/s = (50,000 / 60) × output / (prompt + output)`. Fewer prompt
+  tokens raise it.
+- **Retry `429 queue_exceeded` fast** (~0.05–1 s with jitter). It signals a full queue, not an exhausted quota.
 - **Cached prompt tokens are free** against the token limit (blocks of 2,048 tokens, from the 3rd identical request).
 - **Warm connections matter.** Cold TLS connections tripled time to first token. A `GET /v1/models` warms a connection
   for free.
 
 ## The recipe (`speedrun run`)
 
-1. **Data, no LLM:** take 2 saved pages per item, ranked by in-budget prices. Read Shopify's public
-   `/search/suggest.json` for structured products.
-2. **Filter before calling the model:** split pages into ~1,500-character parts. Only parts that have a price and a
-   link go to Kimi.
+1. **Data, no LLM:** 2 saved pages per item, ranked by in-budget prices, plus structured products from Shopify's
+   public `/search/suggest.json`.
+2. **Filter before calling the model:** pages are split into ~1,500-character parts, and only parts with a price and
+   a link go to Kimi.
 3. **Map:** one short call per part returns `[link, name, price, currency]`, with `reasoning_effort: low` and an
    "answer immediately" prompt.
 4. **Select per item, no barriers:** an item's final pick fires as soon as it has 6 valid candidates. Its remaining map
@@ -49,7 +68,7 @@ Raw outputs are in [`results/`](results/). The S10 run's picks are in
 
 ## Run it
 
-You need Python 3.9+ and a Cerebras API key. Nothing to install.
+Requirements: Python 3.9+ and a Cerebras API key. No installation is needed.
 
 ```bash
 export CEREBRAS_API_KEY=...                      # never commit this
@@ -61,14 +80,14 @@ python3 -m speedrun timeline out/s10/timeline.jsonl   # queue vs. decode breakdo
 ```
 
 `python3 -m speedrun <command> --help` lists the options. For example, `run --warm none|get|chat` sets the connection
-warmup, and `run --picks 5 --enough 0` returns a top 5 per item without early stop. `CEREBRAS_MODEL=<id>` picks
-another model. To get a `speedrun` command instead of `python3 -m speedrun`, run `pip install -e .`.
+warmup, and `run --picks 5 --enough 0` returns a top 5 per item without early stop. `CEREBRAS_MODEL=<id>` selects
+another model. `pip install -e .` adds a `speedrun` command as an alternative to `python3 -m speedrun`.
 
 Each `run` writes `result.json` (config, all metrics, picks, candidates), `timeline.jsonl` (one line per request, with
 the server's `time_info`), `pages_used.json` and `picks.md`. Each `burst` writes `summary.json`, `bursts.jsonl` and
 `requests.jsonl`.
 
-Your numbers will differ. Queue load changes minute to minute, and live pages and prices change.
+New runs will give different numbers: queue load changes from minute to minute, and live pages and prices change.
 
 ## Tests
 
@@ -102,11 +121,22 @@ tests/            offline unit and end-to-end tests (fakes.py holds the fake end
 results/          outputs of the runs in the table above
 ```
 
-How a run flows: `SpeedRun` creates the `CerebrasClient` and its worker pool first and starts warming every
-connection. While that happens it loads the manifest, picks pages (`PageSelector`), reads Shopify JSON and builds map
+How a run flows: `SpeedRun` first creates the `CerebrasClient` and its worker pool and starts warming every
+connection. Meanwhile, it loads the manifest, picks pages (`PageSelector`), reads Shopify JSON and builds map
 tasks. `GiftSearch` then runs all items through the same pool. `metrics` and `report` turn the request timeline into
-`result.json`. Collaborators are passed in (for example `SpeedRun(cfg, api, shopify=...)`), which is how the tests
+`result.json`. Collaborators are passed in (for example `SpeedRun(cfg, api, shopify=...)`), which lets the tests
 replace the network.
 
 The 20:04 burst result used a 4-arm warmup variant of `burst` (GET warm, cold connections, chat warmups, one probe)
 that is not included. `speedrun burst` is the GET-warm arm.
+
+## References
+
+- Event: [Cerebras, Moonshot AI Kimi K3.1 Pro and OpenClaw Weekend Hackathon](https://luma.com/cerebras-kimi-hackathon) (Luma) · `#KimiOnCerebras`
+- Model: [Kimi K3.1 Pro Tech Blog](https://www.kimi.com/en/blog/kimi-k3-1-pro) (Moonshot AI) · [Moonshot AI](https://www.moonshot.ai)
+- Inference: [Cerebras Inference](https://www.cerebras.ai/inference) · [API docs](https://inference-docs.cerebras.ai/api-reference/chat-completions) · [Reasoning](https://inference-docs.cerebras.ai/capabilities/reasoning) · [Change log](https://inference-docs.cerebras.ai/support/change-log)
+- Architecture: [How Cerebras Deploys Trillion-Parameter AI Models](https://www.cerebras.ai/blog/how-we-deploy-trillion-parameter-frontier-models-on-cerebras)
+- Harness: [OpenClaw](https://openclaw.ai)
+- Web search: [Parallel](https://parallel.ai) free MCP endpoint (`search.parallel.ai/mcp`)
+
+The diagram image is linked from Cerebras, not stored in this repo, and belongs to its owner.

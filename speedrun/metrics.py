@@ -116,7 +116,7 @@ def queue_report(events: Sequence[dict]) -> str:
         b = next((b for b in (1, 2, 4, 8, 16) if k <= b), 32)
         if e.get("server_tps"):
             buckets[b].append(e["server_tps"])
-    out = ["per-request decode tok/s vs. our requests decoding at once (bucket = upper bound)",
+    out = ["per-request decode tok/s vs. this client's requests decoding at once (bucket = upper bound)",
            f"{'conc<=':>7} {'n':>4} {'mean':>7} {'p50':>7} {'min':>6} {'max':>6}"]
     for b in sorted(buckets):
         xs = sorted(buckets[b])
