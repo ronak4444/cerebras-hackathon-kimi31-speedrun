@@ -1,0 +1,402 @@
+{
+  "strategy": "S10",
+  "summary": {
+    "calls": 35,
+    "wall_s": 19.95,
+    "prompt_tokens": 19672,
+    "completion_tokens": 6855,
+    "reasoning_tokens": 2233,
+    "cached_tokens": 0,
+    "billed_tokens": 26527,
+    "aggregate_output_tps": 619.9,
+    "aggregate_total_tpm": 143935,
+    "per_request_server_tps_mean": 572.8,
+    "per_request_server_tps_p50": 582.4,
+    "ttft_p50": 1.673,
+    "mean_inflight": 7.17,
+    "peak_inflight": 9,
+    "queue_retries": 1,
+    "llm_wall_s": 11.06,
+    "data_s": 8.89,
+    "pages": 10,
+    "parts_total": 169,
+    "map_calls": 96,
+    "content_tps": 418.0,
+    "reasoning_tokens_per_call": 63.8,
+    "output_ceiling_tps": 215.3,
+    "ceiling_share": "288%",
+    "decode_overlap": 1.9,
+    "out_tps_while_decoding": 1098,
+    "queue_share": "40%",
+    "billed_tokens_per_call": 757.9,
+    "attempts_per_min": 195.3,
+    "products_found": 38,
+    "products_per_min": 114.3,
+    "item_done_at_s": {
+      "stocking": 0.5,
+      "sweater": 0.9,
+      "lights": 10.9,
+      "ornaments": 10.9,
+      "advent": 11.0
+    },
+    "attempts": {
+      "sent": 36,
+      "ok": 35,
+      "queue_429": 1,
+      "rate_429": 0,
+      "other_err": 0
+    },
+    "map_calls_skipped_early_stop": 66,
+    "final_products": 5
+  },
+  "seen": "2026-11-22",
+  "picks": {
+    "stocking": [
+      {
+        "name": "Happy First Christmas - Personalized Christmas Stocking",
+        "price": 19.99,
+        "url": "https://joymade.co/products/happy-first-christmas-personalized-christmas-stocking-jmsmcpn1qt1b3989-ti1",
+        "available": true,
+        "src": "shopify_json",
+        "id": "stocking5",
+        "why": "Festive personalized stocking at a budget-friendly price"
+      }
+    ],
+    "sweater": [
+      {
+        "name": "Mystery Modern Ugly Christmas Sweater - Unisex Fit",
+        "price": 29.99,
+        "url": "https://ragstock.com/products/mystery-mens-modern-ugly-christmas-sweater",
+        "available": true,
+        "src": "shopify_json",
+        "id": "sweater4",
+        "why": "Explicit unisex fit and festive ugly design within budget."
+      }
+    ],
+    "lights": [
+      {
+        "name": "GooingTop 200 LED Christmas Outdoor Lights,Total 108ft Super Bright Christmas Lights Plug in Waterproof with 8 Lighting Modes for Holiday Pa",
+        "price": 19.99,
+        "url": "https://www.walmart.com/ip/gooingtop-200-led-christmas-outdoor-lights-total-108ft-super-bright-christmas-lights-plug-waterproof-8-lighting-modes-holiday-party-bedroom-christmas/1255430574",
+        "src": "kimi_map",
+        "id": "lights5",
+        "why": "200 LEDs, indoor/outdoor-ready, and comfortably under budget"
+      }
+    ],
+    "ornaments": [
+      {
+        "name": "Sea Team 77-Pack Assorted Shatterproof Christmas Balls Christmas Ornaments Set Decorative Baubles Pendants with Reusable Hand-held Gift Pack",
+        "price": 27.89,
+        "url": "https://www.walmart.com/ip/sea-team-77-pack-assorted-shatterproof-christmas-balls-christmas-ornaments-set-decorative-baubles-pendants-reusable-hand-held-gift-package-xmas-tree/3948731186",
+        "src": "kimi_map",
+        "id": "ornaments3",
+        "why": "77-piece shatterproof assortment offers the best value under $40"
+      }
+    ],
+    "advent": [
+      {
+        "name": "Lindt Teddy Advent Calendar",
+        "price": 13.97,
+        "url": "https://www.wishdeck.com/out/i_pqc9nx0l_tl-4anq6yutefcpo92ym609",
+        "src": "kimi_map",
+        "id": "advent2",
+        "why": "Chocolate advent calendar, affordable and within budget"
+      }
+    ]
+  },
+  "candidates": {
+    "sweater": [
+      {
+        "name": "Mystery Vintage Ugly Christmas Sweater",
+        "price": 24.99,
+        "url": "https://ragstock.com/products/mystery-vintage-ugly-christmas-sweater",
+        "available": true,
+        "src": "shopify_json",
+        "id": "sweater0"
+      },
+      {
+        "name": "Tree & Snow Ugly Christmas Sweater",
+        "price": 15.0,
+        "url": "https://ragstock.com/products/tree-snow-ugly-christmas-sweater",
+        "available": true,
+        "src": "shopify_json",
+        "id": "sweater1"
+      },
+      {
+        "name": "Jolly Sloth Christmas Sweater",
+        "price": 29.99,
+        "url": "https://ragstock.com/products/jolly-sloth-christmas-sweater",
+        "available": true,
+        "src": "shopify_json",
+        "id": "sweater2"
+      },
+      {
+        "name": "Christmas Tree Destroyer Christmas Sweater",
+        "price": 39.99,
+        "url": "https://ragstock.com/products/christmas-tree-destroyer-christmas-sweater",
+        "available": true,
+        "src": "shopify_json",
+        "id": "sweater3"
+      },
+      {
+        "name": "Mystery Modern Ugly Christmas Sweater - Unisex Fit",
+        "price": 29.99,
+        "url": "https://ragstock.com/products/mystery-mens-modern-ugly-christmas-sweater",
+        "available": true,
+        "src": "shopify_json",
+        "id": "sweater4"
+      },
+      {
+        "name": "Mystery Vintage Ugly Christmas Cardigan Sweater",
+        "price": 24.99,
+        "url": "https://ragstock.com/products/mystery-vintage-ugly-christmas-cardigan-sweater",
+        "available": true,
+        "src": "shopify_json",
+        "id": "sweater5"
+      },
+      {
+        "name": "Everything Christmas - Adult Sweater",
+        "price": 39.99,
+        "url": "https://chicagocostume.com/products/everything-christmas-sweater",
+        "available": true,
+        "src": "shopify_json",
+        "id": "sweater6"
+      },
+      {
+        "name": "Ugly Adult Christmas Sweater",
+        "price": 19.99,
+        "url": "https://chicagocostume.com/products/ugly-adult-christmas-sweater",
+        "available": true,
+        "src": "shopify_json",
+        "id": "sweater7"
+      },
+      {
+        "name": "Christmas Stocking - Adult Sweater",
+        "price": 39.99,
+        "url": "https://chicagocostume.com/products/stocking-christmas-adult-sweater",
+        "available": true,
+        "src": "shopify_json",
+        "id": "sweater8"
+      },
+      {
+        "name": "O Christmas Tree - Adult Sweater",
+        "price": 34.99,
+        "url": "https://chicagocostume.com/products/o-christmas-tree-sweater",
+        "available": true,
+        "src": "shopify_json",
+        "id": "sweater9"
+      }
+    ],
+    "stocking": [
+      {
+        "name": "Magic Reindeer - Personalized Christmas Stocking",
+        "price": 19.99,
+        "url": "https://joymade.co/products/magic-reindeer-personalized-christmas-stocking-jmsmcpn1tn2b3157-tm2",
+        "available": true,
+        "src": "shopify_json",
+        "id": "stocking0"
+      },
+      {
+        "name": "I Already Love You So Much - Personalized Christmas Stocking",
+        "price": 19.99,
+        "url": "https://joymade.co/products/i-already-love-you-so-much-personalized-christmas-stocking-jmsmcpn1dh1b3986-vl1",
+        "available": true,
+        "src": "shopify_json",
+        "id": "stocking1"
+      },
+      {
+        "name": "Grandma & Me Moonlight Snuggle - Personalized Christmas Stocking",
+        "price": 19.99,
+        "url": "https://joymade.co/products/grandma-me-moonlight-snuggle-personalized-christmas-stocking-jmsmcpn1hi1b3039-vl1",
+        "available": true,
+        "src": "shopify_json",
+        "id": "stocking2"
+      },
+      {
+        "name": "Already Love You - Personalized Christmas Stocking",
+        "price": 19.99,
+        "url": "https://joymade.co/products/already-love-you-personalized-christmas-stocking-jmsmcpn1dh1b3062-vl1",
+        "available": true,
+        "src": "shopify_json",
+        "id": "stocking3"
+      },
+      {
+        "name": "Love From Grandma - Personalized Christmas Stocking",
+        "price": 19.99,
+        "url": "https://joymade.co/products/love-from-grandma-personalized-christmas-stocking-jmsmcpn1ta3b3081-ti1",
+        "available": true,
+        "src": "shopify_json",
+        "id": "stocking4"
+      },
+      {
+        "name": "Happy First Christmas - Personalized Christmas Stocking",
+        "price": 19.99,
+        "url": "https://joymade.co/products/happy-first-christmas-personalized-christmas-stocking-jmsmcpn1qt1b3989-ti1",
+        "available": true,
+        "src": "shopify_json",
+        "id": "stocking5"
+      }
+    ],
+    "lights": [
+      {
+        "name": "DAYBETTER Mini LED Christmas Lights, Warm White Christmas Tree Lights, 16.4ft 50Count Bulbs for Party Yard Xmas Holiday Decorations",
+        "price": 9.49,
+        "url": "https://www.walmart.com/ip/daybetter-mini-led-christmas-lights-warm-white-christmas-tree-lights-16-4ft-50count-bulds-for-party-yard-xmas-holiday-decorations/8499021998",
+        "src": "kimi_map",
+        "id": "lights0"
+      },
+      {
+        "name": "Christmas String Lights Snowflake LED Lights for Indoor Outdoor Holiday Wedding Xmas Tree New Year Garden Party Decorations 29.53 Ft",
+        "price": 12.99,
+        "url": "https://www.walmart.com/ip/christmas-string-lights-snowflake-led-lights-for-indoor-outdoor-holiday-wedding-xmas-tree-new-year-garden-party-decorations-29-53-ft/11003313681",
+        "src": "kimi_map",
+        "id": "lights1"
+      },
+      {
+        "name": "Loende Multi-color Mini 50 LED Battery Operated String Lights Christmas Holiday Lighting, 18'",
+        "price": 10.01,
+        "url": "https://www.walmart.com/ip/loende-multi-color-mini-50-led-battery-operated-string-lights-christmas-holiday-lighting-18/809076787",
+        "src": "kimi_map",
+        "id": "lights2"
+      },
+      {
+        "name": "Magotan 4 Pack 50 LED Battery Operated Christmas Lights Indoor Battery Christmas String Lights with Timer Xmas Indoor Decorations Warm White",
+        "price": 25.99,
+        "url": "https://www.walmart.com/ip/magotan-4-pack-50-led-battery-operated-christmas-lights-indoor-battery-christmas-string-lights-with-timer-xmas-indoor-decorations-warm-white/1064489554",
+        "src": "kimi_map",
+        "id": "lights3"
+      },
+      {
+        "name": "Qoosea Christmas Lights, 9.8 ft Christmas Decorations Indoor Outdoor Lights, 10 Tree LED String Light with Xmas Ornaments for Party Decor US",
+        "price": 14.89,
+        "url": "https://www.walmart.com/ip/qoosea-christmas-lights-9-8-ft-christmas-decorations-indoor-outdoor-lights-10-tree-led-string-light-with-xmas-ornaments-for-party-decor-usb/17030570341",
+        "src": "kimi_map",
+        "id": "lights4"
+      },
+      {
+        "name": "GooingTop 200 LED Christmas Outdoor Lights,Total 108ft Super Bright Christmas Lights Plug in Waterproof with 8 Lighting Modes for Holiday Pa",
+        "price": 19.99,
+        "url": "https://www.walmart.com/ip/gooingtop-200-led-christmas-outdoor-lights-total-108ft-super-bright-christmas-lights-plug-waterproof-8-lighting-modes-holiday-party-bedroom-christmas/1255430574",
+        "src": "kimi_map",
+        "id": "lights5"
+      },
+      {
+        "name": "Toodour Solar String Lights Outdoor Waterproof, 35.6ft 60 LED Globe String Lights, 8 Modes Solar Powered Patio Lights for Garden, Yard, Roof",
+        "price": 13.99,
+        "url": "https://www.walmart.com/ip/toodour-solar-string-lights-outdoor-waterproof-35-6ft-60-led-globe-string-lights-8-modes-solar-powered-patio-lights-garden-yard-roof-party-decoration/15234357842",
+        "src": "kimi_map",
+        "id": "lights6"
+      },
+      {
+        "name": "Toodour Orange & Purple Halloween Lights, 25ft 100 Count Incandescent Halloween String Lights, UL Certified Connectable Mini Bulbs Halloween",
+        "price": 15.99,
+        "url": "https://www.walmart.com/ip/toodour-orange-purple-halloween-lights-25ft-100-count-incandescent-halloween-string-lights-ul-certified-connectable-mini-bulbs-halloween-lights-indoo/752597967",
+        "src": "kimi_map",
+        "id": "lights7"
+      },
+      {
+        "name": "2Pack 78FT 200 LED  Solar Christmas Lights Outdoor, Multicolor, 8 Lighting Modes",
+        "price": 29.99,
+        "url": "https://www.brightown.com/products/2pack-78ft-200-led-solar-christmas-lights-outdoor-multicolor-8-lighting-modes",
+        "available": true,
+        "src": "shopify_json",
+        "id": "lights8"
+      }
+    ],
+    "ornaments": [
+      {
+        "name": "Sea Team 60mm/2.36\" Shatterproof Clear Plastic Christmas Ball Ornaments Set with Glitter Painting, Transparent, See-Through, Crystal Baubles",
+        "price": 19.99,
+        "url": "https://www.walmart.com/ip/sea-team-60mm-2-36-shatterproof-clear-plastic-christmas-ball-ornaments-set-glitter-painting-transparent-see-through-crystal-baubles-xmas-tree-decorat/2359435816",
+        "src": "kimi_map",
+        "id": "ornaments0"
+      },
+      {
+        "name": "PULMCheerger 12-Pack Classic Dark Velvet Flocked Christmas Ball Ornaments - 6 cm/2.4 in Decorative Tree Accents for Festive Holiday Spirit",
+        "price": 13.97,
+        "url": "https://www.walmart.com/ip/avdolw-12-pack-classic-dark-velvet-flocked-christmas-ball-ornaments-8cm-decorative-tree-accents-for-festive-holiday-spirit/10974804779",
+        "src": "kimi_map",
+        "id": "ornaments1"
+      },
+      {
+        "name": "OuMuaMua 18Pcs Crystal Christmas Tree Decorations, Acrylic Snowflake & Icicle Hanging Ornaments for Christmas Winter Wonderland Decor",
+        "price": 9.49,
+        "url": "https://www.walmart.com/ip/guasslee-18pcs-christmas-tree-decoration-crystal-ornaments-hanging-acrylic-snowflake-drop-ornaments-for-christmas-tree-winter-new-year-party-supplies/3835594763",
+        "src": "kimi_map",
+        "id": "ornaments2"
+      },
+      {
+        "name": "Sea Team 77-Pack Assorted Shatterproof Christmas Balls Christmas Ornaments Set Decorative Baubles Pendants with Reusable Hand-held Gift Pack",
+        "price": 27.89,
+        "url": "https://www.walmart.com/ip/sea-team-77-pack-assorted-shatterproof-christmas-balls-christmas-ornaments-set-decorative-baubles-pendants-reusable-hand-held-gift-package-xmas-tree/3948731186",
+        "src": "kimi_map",
+        "id": "ornaments3"
+      },
+      {
+        "name": "Sea Team 41-Pack Christmas Ball Ornaments with Strings, 60mm/2.36-Inch Medium Size Baubles, Shatterproof Plastic Christmas Bulbs, Hanging De",
+        "price": 17.99,
+        "url": "https://www.walmart.com/ip/sea-team-41-pack-christmas-ball-ornaments-strings-60mm-2-36-inch-medium-size-baubles-shatterproof-plastic-christmas-bulbs-hanging-decorations-xmas-tr/1272603867",
+        "src": "kimi_map",
+        "id": "ornaments4"
+      },
+      {
+        "name": "CABOWT Christmas Ball Ornaments for Christmas, 16pcs Flocked Shatterproof Christmas Ornaments Hanging Xmas Tree Decorations Set for Home Par",
+        "price": 19.99,
+        "url": "https://www.walmart.com/ip/cabowt-christmas-ball-ornaments-christmas-16pcs-flocked-shatterproof-christmas-ornaments-hanging-xmas-tree-decorations-set-home-party-holiday-decor-2/21035857436",
+        "src": "kimi_map",
+        "id": "ornaments5"
+      },
+      {
+        "name": "PayUSD Christmas Balls Ornaments for Xmas Christmas Tree Shatterproof Christmas Tree Decorations Large Hanging Ball for Holiday Wedding Part",
+        "price": 14.99,
+        "url": "https://www.walmart.com/ip/payusd-christmas-balls-ornaments-xmas-christmas-tree-shatterproof-christmas-decorations-hanging-ball-set-holiday-wedding-party-indoor-outdoor-16pcs/17345201056",
+        "src": "kimi_map",
+        "id": "ornaments6"
+      }
+    ],
+    "advent": [
+      {
+        "name": "Walker's Shortbread Advent Calendar",
+        "price": 23.93,
+        "url": "https://www.wishdeck.com/out/i_n72eljkfdixm6iofgd-6y2udkd5nkeet",
+        "src": "kimi_map",
+        "id": "advent0"
+      },
+      {
+        "name": "VAHDAM 2026 Folding Tea Advent Calendar",
+        "price": 21.99,
+        "url": "https://www.wishdeck.com/out/i_30hh-rkaviqxagjnxyt_rzbkp7xsqhci",
+        "src": "kimi_map",
+        "id": "advent1"
+      },
+      {
+        "name": "Lindt Teddy Advent Calendar",
+        "price": 13.97,
+        "url": "https://www.wishdeck.com/out/i_pqc9nx0l_tl-4anq6yutefcpo92ym609",
+        "src": "kimi_map",
+        "id": "advent2"
+      },
+      {
+        "name": "National Geographic 2026 Gemstone Advent Calendar",
+        "price": 29.99,
+        "url": "https://www.wishdeck.com/out/i_hlggahucef9ruqbdsgdkdbaizz1idqqj",
+        "src": "kimi_map",
+        "id": "advent3"
+      },
+      {
+        "name": "Pukka Herbal Tea Advent Calendar",
+        "price": 16.99,
+        "url": "https://www.wishdeck.com/out/i_wzcqtihcmjsn_nj6gnbilrvryu5my2gq",
+        "src": "kimi_map",
+        "id": "advent4"
+      },
+      {
+        "name": "Keurig K-Cup Advent Calendar (24 Pods)",
+        "price": 32.85,
+        "url": "https://www.wishdeck.com/out/i_ucxybphcuqqj3layjhkdimmctttccmfy",
+        "src": "kimi_map",
+        "id": "advent5"
+      }
+    ]
+  }
+}

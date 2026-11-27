@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kimi31-speedrun"
+version = "1.0.0"
+description = "Fastest-possible agent task on Kimi K3.1 on Cerebras Inference (hackathon speedrun)"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.scripts]
+speedrun = "speedrun.cli:main"
+
+[tool.setuptools]
+packages = ["speedrun"]

@@ -1,0 +1,15 @@
+per-request decode TPS vs our concurrent requests in decode (bucket = upper bound)
+ conc<=    n    mean     p50    min    max
+      1   26     463     454    366    588
+      2   28     459     440    320    672
+      4   36     457     463    352    591
+      8   36     467     461    356    598
+
+calls=126 prompt_tokens=50148 completion_tokens=66483
+wall=603.2s  time with >=1 request in service=69.1s  decoding=68.2s
+aggregate output TPS over wall        =    110.2
+aggregate output TPS while in service =    961.8
+aggregate output TPS while decoding   =    974.3
+pipeline overlap factor (sum decode / decode union) = 2.16x
+server queue_time: mean 7.6s, max 119.7s; client 429 queue retries: 1742
+time lost to queue (wall - in service) = 534.1s (89%)
